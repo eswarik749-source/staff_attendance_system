@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StaffSphere 3D | Smart Workforce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div id="toast" class="toast"></div>
+  <main id="app">
+    <section id="auth-screen" class="auth-layout">
+      <div class="auth-copy">
+        <div class="brand"><span class="brand-mark">S</span> STAFF<span>SPHERE</span></div>
+        <div class="eyebrow"><span class="pulse"></span> WORKFORCE INTELLIGENCE PLATFORM</div>
+        <h1>People first.<br><span>Work smarter.</span></h1>
+        <p class="lead">A smarter way to manage attendance, time off and your entire workforce — all in one beautiful workspace.</p>
+        <div class="orb-scene"><div class="orb-ring ring-a"></div><div class="orb-ring ring-b"></div><div class="orb-core"><div class="orb-shine"></div></div><div class="orb-dot dot-a"></div><div class="orb-dot dot-b"></div><div class="orb-dot dot-c"></div></div>
+        <div class="trust-line"><span>✦</span> Attendance · Leave · Insights</div>
+      </div>
+      <div class="auth-card glass">
+        <div class="auth-tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+        <form id="login-form" class="auth-form">
+          <div><div class="eyebrow">WELCOME BACK</div><h2>Sign in to your space</h2><p class="muted">Enter your details to continue.</p></div>
+          <label>Email address<input name="email" type="email" placeholder="you@company.com" required></label>
+          <label>Password<input name="password" type="password" placeholder="Enter your password" required></label>
+          <button class="btn primary full" type="submit">Sign in <span>↗</span></button>
+          <p class="hint">Default admin credentials are provided in the project README after database setup.</p>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <div><div class="eyebrow">JOIN STAFFSPHERE</div><h2>Create your account</h2><p class="muted">New accounts are created with Staff access.</p></div>
+          <label>Full name<input name="name" placeholder="Your full name" required></label>
+          <label>Email address<input name="email" type="email" placeholder="you@company.com" required></label>
+          <label>Password<input name="password" type="password" minlength="8" placeholder="At least 8 characters" required></label>
+          <label>Phone (optional)<input name="phone" placeholder="+91"></label>
+          <button class="btn primary full" type="submit">Create account <span>↗</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard-screen" class="dashboard hidden">
+      <aside class="sidebar glass">
+        <div class="brand"><span class="brand-mark">S</span> STAFF<span>SPHERE</span></div>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav id="nav"></nav>
+        <div class="sidebar-bottom"><div class="mini-profile"><div class="avatar" id="avatar">S</div><div><strong id="side-name">Staff member</strong><small id="side-role">STAFF</small></div></div><button id="logout" class="logout">↪ Sign out</button></div>
+      </aside>
+      <section class="main-area">
+        <header class="topbar"><div><div class="eyebrow" id="date-label">WORKSPACE</div><h2 id="page-title">Overview</h2></div><div class="top-actions"><button class="icon-btn" id="refresh" title="Refresh">↻</button><div class="top-user"><span class="online-dot"></span><span id="top-name">User</span></div></div></header>
+        <div id="view" class="view"></div>
+        <footer>STAFFSPHERE 3D <span>·</span> Smart workforce management</footer>
+      </section>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
